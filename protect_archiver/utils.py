@@ -73,15 +73,6 @@ def calculate_intervals(
     original_start = start
     original_end = end
 
-    # yield interval from start to first full hour and align start to full hours
-    # but only if the end datetime is past the next full hour after start datetime
-    if (
-        start_diff_to_next_full_hour.seconds != 0
-        and (original_end - original_start) >= start_diff_to_next_full_hour
-    ):
-        yield start, start + (start_diff_to_next_full_hour - timedelta(milliseconds=1))
-        start = start + start_diff_to_next_full_hour  # update start time
-
     # yield all remaining full-hour intervals
     for _ in range(int((end - start).total_seconds() / 3600)):
         yield start, start + timedelta(minutes=59, seconds=59, milliseconds=999)
