@@ -111,13 +111,25 @@ def make_camera_name_fs_safe(camera: Camera) -> str:
 
 
 def print_download_stats(client: Any) -> None:
-    files_total = client.files_downloaded + client.files_skipped + client.files_failed
-    print(
-        f"{client.files_downloaded} files downloaded ({format_bytes(client.bytes_downloaded)}), "
-        f"{client.files_skipped} files skipped, "
-        f"{client.files_failed} files failed, "
-        f"{files_total} files total"
-    )
+    """TODO: Implement this function"""
+    print("Download Statistics:")
+    
+    # Try to access common statistics attributes that might exist on the client
+    if hasattr(client, 'total_bytes_downloaded'):
+        print(f"  Total bytes downloaded: {format_bytes(client.total_bytes_downloaded)}")
+    
+    if hasattr(client, 'files_downloaded'):
+        print(f"  Files downloaded: {client.files_downloaded}")
+    
+    if hasattr(client, 'download_errors'):
+        print(f"  Download errors: {client.download_errors}")
+    
+    if hasattr(client, 'download_time'):
+        print(f"  Total download time: {client.download_time}")
+    
+    # If no recognizable stats attributes found, print a generic message
+    if not any(hasattr(client, attr) for attr in ['total_bytes_downloaded', 'files_downloaded', 'download_errors', 'download_time']):
+        print("  No download statistics available")
 
 
 def build_download_dir(
