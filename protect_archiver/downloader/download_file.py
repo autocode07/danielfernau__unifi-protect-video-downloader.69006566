@@ -118,16 +118,6 @@ def download_file(client: Any, query: str, filename: str) -> None:
                         client.files_skipped += 1
                         return
 
-                    with open(filename, "wb") as fp:
-                        for chunk in response.iter_content(None):
-                            cur_bytes += len(chunk)
-                            fp.write(chunk)
-                            # TODO
-                            # done = int(50 * cur_bytes / total_bytes)
-                            # sys.stdout.write("\r[%s%s] %sps" % ('=' * done, ' ' * (50-done),
-                            #   format_bytes(cur_bytes//(time.monotonic() - start))))
-                            # print('')
-
                 elapsed = time.monotonic() - start
                 logging.info(
                     f"Download successful after {int(elapsed)}s ({format_bytes(cur_bytes)}, "
